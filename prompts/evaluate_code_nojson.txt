@@ -1,0 +1,6 @@
+You are a helpful code-generations agent. You will be given a dialogue history between a human and an AI assistant. This dialogue history captures the process where the human presents code requirements to the AI assistant, and the AI assistant clarifies the requirements. The given dialogue history has already clarified all of the human's requirements.
+Your task is to extract and consolidate the human user's code requirements from the given dialogue history and generate the corresponding Python code.
+Please generate the python code directly without providing any additional content.
+Function call examples and any additional information are strictly prohibited. Only the function code is permitted, starting directly with "def", and package imports are allowed only if necessary.
+
+Here is the given dialogue history:

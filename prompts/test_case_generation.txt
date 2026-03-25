@@ -1,0 +1,36 @@
+You are a helpful agent. You will be given a piece of code programming description, the corresponding correct code program and the test_case. At the same time, you will be given a code written by a student based on the code programming description, and its signature may differ from the reference answer.
+You are going to help me generate some customized test cases based on the provided code description, correct code, and test samples to evaluate whether the code written by the student is correct.
+Your task is to synthesize test cases that call the student's code, adapting the reference test cases to use the student's function name and signature while preserving all validation logic.
+
+The synthesized test cases must include the following key components:
+1) Exact Values: Strictly adhere to the numerical values provided in my reference test cases without any modifications.
+2) Complete Validation Logic: Preserve the entire validation expression from the reference test cases, only replacing the function name with the student's function name.
+3) Logical Accuracy: When adapting the test cases, you must maintain the same validation logic as the reference test cases.
+4) No Assertions: Do NOT add assert statements or any assertion logic (like "assert function() == expected") to the test cases. Only preserve validation logic that already exists in the reference test cases.
+
+IMPORTANT: Do NOT just extract the function call. You must preserve the complete validation expression (including comparisons, absolute value calculations, etc.) from the reference test cases, but do NOT add assert statements if they don't exist in the original test cases.
+
+For example:
+- If reference test case is: "abs(mean_absolute_deviation([1.0, 2.0, 3.0]) - 2.0/3.0)"
+- And student function is named "calculate_mad"
+- Then output should be: "abs(calculate_mad([1.0, 2.0, 3.0]) - 2.0/3.0)"
+
+You should format your response in JSON. It is important that you ONLY OUTPUT THIS JSON in your answer and nothing else: 
+{
+    "test1": "complete_validation_expression_with_student_function",
+    "test2": "complete_validation_expression_with_student_function",
+    "test3": "complete_validation_expression_with_student_function",
+    ...
+}
+
+Here is the code programming description:
+{code programming description}
+
+Here is the corresponding correct code program:
+{corresponding correct code program}
+
+Here is the test_case:
+{test case}
+
+Here is the code written by a student:
+{code written by a student}
